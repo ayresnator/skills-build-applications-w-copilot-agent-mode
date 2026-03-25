@@ -26,7 +26,11 @@ else:
 # Placeholder for API root and router
 def api_root(request):
     from django.http import JsonResponse
-    return JsonResponse({"message": "Octofit Tracker API Root"})
+    # Retorna o endpoint base dinâmico usando a variável de ambiente $CODESPACE_NAME
+    return JsonResponse({
+        "message": "Octofit Tracker API Root",
+        "api_base_url": f"https://{codespace_name}-8000.app.github.dev/api/" if codespace_name else "http://localhost:8000/api/"
+    })
 
 from rest_framework import routers
 router = routers.DefaultRouter()
